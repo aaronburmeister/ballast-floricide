@@ -4,7 +4,7 @@ A Barotrauma mod that lets you stop ballast flora before it takes root. Mount a 
 
 - **Ballast Floricide:** a tube of five copper and chlorine tablets. Each one stops one infection.
 - **Chlorine:** works in a pinch, but a jar only stops one infection.
-- **Wiring:** the device sends the percentage left and can be switched with `set_active`. Several units in one tank all dose at once, unless you wire them to take turns.
+- **Wiring:** the device sends the percentage left and can be switched with `set_active`. Several Ballast Auto-Injectors in one tank all dose at once, unless you wire them to take turns.
 - It only prevents. Flora that has already taken root still has to be destroyed the usual way.
 
 You can craft both items from the start. Shops sell them after Cold Caverns, where flora starts to appear.
@@ -19,13 +19,30 @@ The game calls `Pump.InfectBallast` when spores get into a pump. The mod checks 
 - `Source/Patches.cs`: stopping infections, mounting only in ballast tanks, and keeping both items off Thalamus wrecks
 - `Items.xml`: recipes, prices and where the items are found
 
+## Design decisions
+
+Claude wrote the code and made the art. These are choices that CreLox made along the way, and why:
+
+- **Prevent it, don't switch it off.** Flora stays a threat. You can keep it out, but it takes equipment, supplies and upkeep.
+- **Tablet Recipe: Copper and Chlorine.** The first idea was antibiotics, but those are for bacteria. Chlorine is used to treat real ballast water, and copper keeps things from growing on real ships.
+- **Plain chlorine as the stopgap.** It works when you have nothing else, but one jar only stops one infection.
+- **Made in the regular fabricator, with 20 medical skill.** Flora is the engineer's problem, but engineers who skipped biology have a harder time figuring this out. It only makes crafting slower, and a new engineer can realistically reach 20 before leaving Cold Caverns.
+- **Sold by the engineering and general merchants, not the medical one.** Same reason.
+- **Not found or sold in Cold Caverns.** Flora doesn't grow there.
+- **Never on Thalamus wrecks.** A crew that had tablets wouldn't have ended up as one.
+- **Ballast Auto-Injectors don't know about each other.** Several Ballast Auto-Injectors in one tank all dose at once and waste tablets. Making them take turns is a reward for wiring them up.
+- **One output, the percentage left.** Counting doses or detecting spores would add little that players can't wire up themselves.
+- **No indicator light.** You can see what's inside.
+- **The game's own chlorine jar.** A cleaner one was made and thrown out. The janky look is part of Barotrauma.
+- **You can't eat the tablets.** You can't eat chlorine either.
+
 ## Take turns
 
-1. Wire `percentage_left` of unit A to a Signal Check Component.
+1. Wire `percentage_left` of Ballast Auto-Injector A to a Signal Check Component.
 2. Set it to send 1 when it receives 0, and 0 otherwise.
-3. Wire its output to `set_active` of unit B.
+3. Wire its output to `set_active` of Ballast Auto-Injector B.
 
-A unit is only off while it keeps receiving 0. Without a signal, it's on.
+A Ballast Auto-Injector is only off while it keeps receiving 0. Without a signal, it's on.
 
 ## Build it
 
