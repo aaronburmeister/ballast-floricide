@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <!-- Five tablets, each worth 20% of the condition -->
+  <Item name="" identifier="ballastfloricide" category="Material" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="chemicalcrate" Tags="smallitem,chem,ballastfloricide" description="" scale="0.5" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="engcab" />
+    <PreferredContainer secondary="wreckengcab,abandonedengcab,pirateengcab,outpostengcab,beaconengcab" amount="1" spawnprobability="0.05" minleveldifficulty="15" />
+    <Price baseprice="55" minleveldifficulty="15">
+      <Price storeidentifier="merchantoutpost" />
+      <Price storeidentifier="merchantcity" />
+      <Price storeidentifier="merchantresearch" />
+      <Price storeidentifier="merchantmilitary" />
+      <Price storeidentifier="merchantmine" />
+      <Price storeidentifier="merchantengineering" multiplier="0.9" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="20">
+      <RequiredSkill identifier="medical" level="20" />
+      <RequiredItem identifier="copper" />
+      <RequiredItem identifier="chlorine" amount="2" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="chlorine" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Art/Sprites.png" sourcerect="64,96,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Art/Sprites.png" sourcerect="128,96,32,72" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="68" density="15" />
+    <Holdable canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnBroken" target="This">
+        <Remove />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+
+  <Item name="" identifier="ballastautoinjector" category="Machine" Tags="smallitem,donttakeitems" maxstacksize="8" maxstacksizecharacterinventory="1" cargocontaineridentifier="metalcrate" description="" scale="0.5" impactsoundtag="impact_metal_heavy" isshootable="true" GrabWhenSelected="true">
+    <PreferredContainer primary="engcab" />
+    <PreferredContainer secondary="wreckengcab,abandonedengcab,pirateengcab,outpostengcab,beaconengcab" amount="1" spawnprobability="0.05" minleveldifficulty="15" />
+    <Price baseprice="250" minleveldifficulty="15">
+      <Price storeidentifier="merchantoutpost" />
+      <Price storeidentifier="merchantcity" />
+      <Price storeidentifier="merchantresearch" />
+      <Price storeidentifier="merchantmilitary" />
+      <Price storeidentifier="merchantmine" />
+      <Price storeidentifier="merchantengineering" multiplier="0.9" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="30">
+      <RequiredSkill identifier="electrical" level="30" />
+      <RequiredSkill identifier="mechanical" level="20" />
+      <RequiredItem identifier="fpgacircuit" />
+      <RequiredItem identifier="silicon" />
+      <RequiredItem identifier="plastic" />
+      <RequiredItem identifier="steel" amount="2" />
+    </Fabricate>
+    <Deconstruct time="20">
+      <Item identifier="steel" />
+      <Item identifier="plastic" />
+      <Item identifier="silicon" />
+      <Item identifier="copper" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Art/Sprites.png" sourcerect="0,96,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Art/Sprites.png" depth="0.8" sourcerect="0,0,64,96" origin="0.5,0.5" />
+    <!-- What is in the chamber. Chlorine is the vanilla jar, with the rims and some glare in front of it. Of the two things that fit, only chlorine has this tag. -->
+    <DecorativeSprite name="Chlorine" texture="Content/Items/Materials/minerals.png" depth="0.79" sourcerect="55,7,22,44" origin="0.5,0.7955">
+      <IsActiveConditional targetcontaineditem="true" hastag="orematerial" />
+      <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 0" />
+    </DecorativeSprite>
+    <DecorativeSprite name="Glare and rims" texture="%ModDir%/Art/Sprites.png" depth="0.789" sourcerect="384,0,64,96" origin="0.5,0.5">
+      <IsActiveConditional targetcontaineditem="true" hastag="orematerial" />
+      <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 0" />
+    </DecorativeSprite>
+    <DecorativeSprite name="1 tablet" texture="%ModDir%/Art/Sprites.png" depth="0.79" sourcerect="64,0,64,96" origin="0.5,0.5">
+      <IsActiveConditional targetcontaineditem="true" hastag="ballastfloricide" />
+      <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 1" />
+      <IsActiveConditional targetcontaineditem="true" conditionpercentage="lte 21" />
+    </DecorativeSprite>
+    <DecorativeSprite name="2 tablets" texture="%ModDir%/Art/Sprites.png" depth="0.79" sourcerect="128,0,64,96" origin="0.5,0.5">
+      <IsActiveConditional targetcontaineditem="true" hastag="ballastfloricide" />
+      <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 21" />
+      <IsActiveConditional targetcontaineditem="true" conditionpercentage="lte 41" />
+    </DecorativeSprite>
+    <DecorativeSprite name="3 tablets" texture="%ModDir%/Art/Sprites.png" depth="0.79" sourcerect="192,0,64,96" origin="0.5,0.5">
+      <IsActiveConditional targetcontaineditem="true" hastag="ballastfloricide" />
+      <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 41" />
+      <IsActiveConditional targetcontaineditem="true" conditionpercentage="lte 61" />
+    </DecorativeSprite>
+    <DecorativeSprite name="4 tablets" texture="%ModDir%/Art/Sprites.png" depth="0.79" sourcerect="256,0,64,96" origin="0.5,0.5">
+      <IsActiveConditional targetcontaineditem="true" hastag="ballastfloricide" />
+      <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 61" />
+      <IsActiveConditional targetcontaineditem="true" conditionpercentage="lte 81" />
+    </DecorativeSprite>
+    <DecorativeSprite name="5 tablets" texture="%ModDir%/Art/Sprites.png" depth="0.79" sourcerect="320,0,64,96" origin="0.5,0.5">
+      <IsActiveConditional targetcontaineditem="true" hastag="ballastfloricide" />
+      <IsActiveConditional targetcontaineditem="true" conditionpercentage="gt 81" />
+    </DecorativeSprite>
+    <Body width="56" height="88" density="20" />
+    <BallastAutoInjector canbeselected="false" />
+    <Holdable selectkey="Select" pickkey="Use" slots="Any,RightHand,LeftHand" msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="5.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="true">
+      <RequiredItem items="wrench,deattachtool" excludeditems="multitool" type="Equipped" />
+    </Holdable>
+    <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
+      <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel" />
+      <RequiredItem items="screwdriver" type="Equipped" />
+      <input name="set_active" displayname="connection.setstate" />
+      <output name="percentage_left" displayname="connection.ballastautoinjectorpercentage" />
+    </ConnectionPanel>
+    <ItemContainer capacity="1" maxstacksize="1" canbeselected="true" hideitems="true" hudpos="0.5,0.6" uilabel="entityname.ballastautoinjector" msg="ItemMsgInteractSelect">
+      <GuiFrame relativesize="0.2,0.2" anchor="Center" relativeoffset="0,0.2" style="ItemUI" />
+      <Containable items="ballastfloricide,chlorine" />
+    </ItemContainer>
+  </Item>
+</Items>

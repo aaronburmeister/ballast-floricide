@@ -1,0 +1,10 @@
+bin/
+obj/
+*.dll
+*.mkv
+*.mp4
+.vs/
+.vscode/
+Tools/renders/
+Tools/label.png
+__pycache__/

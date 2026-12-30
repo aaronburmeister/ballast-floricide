@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" nowhitespace="false" translatedname="English">
+  <entityname.ballastfloricide>Ballast Floricide</entityname.ballastfloricide>
+  <entitydescription.ballastfloricide>A tube of copper and chlorine tablets for a Ballast Auto-Injector. Each of the five tablets kills one ballast flora infection before it takes root. Use before it learns how doors work. Do not ingest.</entitydescription.ballastfloricide>
+  <entityname.ballastautoinjector>Ballast Auto-Injector</entityname.ballastautoinjector>
+  <entitydescription.ballastautoinjector>Samples incoming ballast water and releases a dose when it detects viable ballast flora spores. Mount it in a ballast tank and load it with Ballast Floricide, or with chlorine in a pinch. Units operate independently: multiple units in one tank will all dose unless wired otherwise.</entitydescription.ballastautoinjector>
+  <ballastautoinjector.wrongroom>The Auto-Injector has to be mounted in a ballast tank.</ballastautoinjector.wrongroom>
+  <connection.ballastautoinjectorpercentage>percentage_left</connection.ballastautoinjectorpercentage>
+</infotexts>
