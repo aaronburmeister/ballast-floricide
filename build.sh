@@ -2,7 +2,7 @@
 # Builds the mod and puts it in the game's LocalMods folder, ready to test.
 #
 #   ./build.sh                      build the version that's in the project file
-#   ./build.sh 0.2.0               change the version first
+#   ./build.sh 1.0.1               change the version first
 #   GAME_DIR=/path/to/game ./build.sh   if the game isn't in the default Steam folder
 #
 # Needs the .NET 8 SDK. Works in WSL.
@@ -17,7 +17,7 @@ mod="$game/LocalMods/Ballast Floricide"
 [ -f "$game/Barotrauma.dll" ] || { echo "Can't find Barotrauma in $game. Set GAME_DIR to the right folder." >&2; exit 1; }
 
 if [ $# -gt 0 ]; then
-  [[ "$1" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "The version should look like 0.2.0." >&2; exit 1; }
+  [[ "$1" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "The version should look like 1.0.1." >&2; exit 1; }
   sed -i "s|<Version>[^<]*</Version>|<Version>$1</Version>|" "$project"
 fi
 version="$(sed -n 's|.*<Version>\([^<]*\)</Version>.*|\1|p' "$project")"

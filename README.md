@@ -2,14 +2,16 @@
 
 A Barotrauma mod that lets you stop ballast flora before it takes root. Mount a Ballast Auto-Injector in each ballast tank and keep it stocked.
 
+![Two tanks: one with two Ballast Auto-Injectors that take turns, and one with a single one](Docs/overview.png)
+
 - **Ballast Floricide:** a tube of five copper and chlorine tablets. Each one stops one infection.
 - **Chlorine:** works in a pinch, but a jar only stops one infection.
-- **Wiring:** the device sends the percentage left and can be switched with `set_active`. Several Ballast Auto-Injectors in one tank all dose at once, unless you wire them to take turns.
+- **Wiring:** the device sends the percentage left and can be switched on and off. Several Ballast Auto-Injectors in one tank all dose at once, unless you wire them to take turns.
 - It only prevents. Flora that has already taken root still has to be destroyed the usual way.
 
 You can craft both items from the start. Shops sell them after Cold Caverns, where flora starts to appear.
 
-Made for Barotrauma v1.15.41.0.
+Made for Barotrauma v1.15.41.0. Multiplayer is supported, but untested. If something is off, please open an issue.
 
 ## How it works
 
@@ -36,17 +38,41 @@ Claude wrote the code and made the art. These are choices that CreLox made along
 - **The game's own chlorine jar.** A cleaner one was made and thrown out. The janky look is part of Barotrauma.
 - **You can't eat the tablets.** You can't eat chlorine either.
 
-## Take turns
+## Wiring
 
-1. Wire `percentage_left` of Ballast Auto-Injector A to a Signal Check Component.
-2. Set it to send 1 when it receives 0, and 0 otherwise.
-3. Wire its output to `set_active` of Ballast Auto-Injector B.
+### Show what's left
 
-A Ballast Auto-Injector is only off while it keeps receiving 0. Without a signal, it's on.
+For one Ballast Auto-Injector, you need a Memory Component, a Concatenation Component and a Text Display.
+
+1. Wire `percentage_left` to `signal_in1` of the Concatenation Component.
+2. Set the Memory Component to `%` and wire it to `signal_in2`.
+3. Wire the Concatenation Component to the display.
+
+For several, show the average. This fits into a Circuit Box:
+
+![Circuit Box with an Adder, a Divide, a Concatenation and two Memory Components](Docs/average-display.png)
+
+Set the first Memory Component to the number of Ballast Auto-Injectors, and the second one to `%`.
+
+A display keeps the last value it received, so it won't show 0% for a Ballast Auto-Injector that has been disconnected or removed.
+
+### Take turns
+
+![Signal Check Component between two Ballast Auto-Injectors](Docs/take-turns.png)
+
+1. Wire `percentage_left` of the first Ballast Auto-Injector to `signal_in` of a Signal Check Component.
+2. Set the Signal Check Component's output to `1`, its false output to `0` and its target signal to `0`.
+3. Wire its `signal_out` to `set_state` of the second Ballast Auto-Injector.
+
+The second one takes over when the first one is empty. A Ballast Auto-Injector is only off while it keeps receiving 0. Without a signal, it's on.
+
+## In the console
+
+The console (F3) says when an infection was stopped and how many doses that took, when one got through, and when spores were ignored because the submarine already has ballast flora. To try it out, use `enablecheats` and then `ballastflora infect`, which infects a random ballast tank.
 
 ## Build it
 
-You need the .NET 8 SDK and the game. `./build.sh` builds the mod and puts it in the game's LocalMods folder. `./build.sh 0.2.0` changes the version first. If the game isn't in the default Steam folder, set `GAME_DIR`.
+You need the .NET 8 SDK and the game. `./build.sh` builds the mod and puts it in the game's LocalMods folder. `./build.sh 1.0.1` changes the version first. If the game isn't in the default Steam folder, set `GAME_DIR`.
 
 Or build the DLLs by hand:
 

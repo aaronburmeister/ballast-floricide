@@ -17,10 +17,11 @@ public sealed class Plugin : IBarotraumaPlugin
     {
         Components.RegisterItemComponent<BallastAutoInjector>();
         HarmonyProvider.PatchAll();
-        Log("loaded.");
+        Log("Loaded.");
     }
 
-    internal static void Log(string message) => DebugConsole.NewMessage("[Ballast Floricide] " + message);
+    // The game puts the name of the mod in front of it.
+    internal static void Log(string message) => DebugConsole.NewMessage(message);
 
     public void OnContentLoaded() { }
 

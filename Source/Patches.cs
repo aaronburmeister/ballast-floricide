@@ -8,7 +8,7 @@ using Microsoft.Xna.Framework;
 
 namespace BallastFloricide;
 
-// Every infection starts here, whether it's from spores or from the "infectballast" command.
+// Every infection starts here, whether it's from spores or from the "ballastflora infect" command.
 [HarmonyPatch(typeof(Pump), nameof(Pump.InfectBallast))]
 public static class StopInfection
 {
@@ -17,16 +17,26 @@ public static class StopInfection
         // The server decides, and clients see what's left.
         if (GameMain.NetworkMember is { IsClient: true }) { return true; }
         Hull hull = __instance.Item.CurrentHull;
-        if (hull == null || hull.BallastFlora != null) { return true; }
+        if (hull == null) { return true; }
+        string sub = hull.Submarine?.Info?.Name ?? "a sub";
         // The game won't infect a sub twice, so don't waste a dose on it.
-        if (!allowMultiplePerShip && Hull.HullList.Any(h => h.Submarine == hull.Submarine && h.BallastFlora != null)) { return true; }
+        if (hull.BallastFlora != null ||
+            (!allowMultiplePerShip && Hull.HullList.Any(h => h.Submarine == hull.Submarine && h.BallastFlora != null)))
+        {
+            Plugin.Log($"Spores reached a pump on {sub}, but there's already ballast flora. No doses used.");
+            return true;
+        }
 
         // The units don't know about each other, so all of them release a dose.
         int doses = Item.ItemList.Select(i => i.GetComponent<BallastAutoInjector>())
             .Where(unit => unit != null && unit.Protects(hull)).ToList()
             .Count(unit => unit.TryDose());
-        if (doses == 0) { return true; }
-        Plugin.Log($"stopped an infection on {hull.Submarine?.Info?.Name ?? "a sub"} with {doses} {(doses == 1 ? "dose" : "doses")}.");
+        if (doses == 0)
+        {
+            Plugin.Log($"An infection got through on {sub}. That tank has no working Ballast Auto-Injector.");
+            return true;
+        }
+        Plugin.Log($"Stopped an infection on {sub} with {doses} {(doses == 1 ? "dose" : "doses")}.");
         return false;
     }
 }
